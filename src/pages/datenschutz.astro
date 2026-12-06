@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data';
+const o = site.owner; const h = site.hosting;
+---
+<Base title="Datenschutz" description={`Datenschutzerklärung des ${site.name}: keine Tracking-Cookies, keine Konten, Geschenkliste nur im Browser.`}>
+  <div class="wrap narrow prose">
+    <h1>Datenschutz</h1>
+    <p class="lead">Kurz gesagt: keine Tracking-Cookies, keine Analyse-Werkzeuge, keine Konten, kein Newsletter. Die Geschenkliste liegt nur in deinem Browser.</p>
+    <h2>1. Verantwortlicher</h2>
+    <address>{o.name}<br />{o.address}<br />E-Mail: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></address>
+    <h2>2. Hosting</h2>
+    <p>Die Seite wird als statische Website bei {h.provider} ({h.company}, {h.address}) gehostet. Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Adresse und Browserkennung, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Cloudflare kann Daten in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu: <a href={h.privacyUrl} rel="noopener">Datenschutzerklärung von Cloudflare</a>, <a href={h.dpaUrl} rel="noopener">Auftragsverarbeitungsvertrag</a>.</p>
+    <h2>3. Cookies und Tracking</h2>
+    <p>Wir setzen keine Cookies und nutzen keine Analyse- oder Werbe-Tracker. Schriftarten und Skripte liegen auf unserem eigenen Server. Es werden keine Inhalte von Dritten nachgeladen.</p>
+    <h2>4. Geschenkliste und Geschenk-Finder</h2>
+    <p>Die Geschenkliste speichert Namen, Budgets und Geschenkideen im lokalen Speicher deines Browsers (localStorage). Diese Daten verlassen dein Gerät nicht und erreichen uns nicht. Du löschst sie über „Liste löschen“ oder über die Einstellungen deines Browsers. Wenn du einen Link zum Teilen erzeugst, steht der Inhalt der Liste im Link selbst, hinter dem Zeichen #. Dieser Teil wird nicht an unseren Server übertragen. Wer den Link hat, kann die Liste lesen. Der Geschenk-Finder filtert den Katalog in deinem Browser; deine Antworten werden nicht übertragen.</p>
+    <h2>5. Links zu Marken (Werbelinks)</h2>
+    <p>Klickst du auf einen Link zu einer Marke, verlässt du unsere Seite. Bei Werbelinks läuft der Aufruf über ein Partnernetzwerk oder direkt zum Anbieter. Diese können Cookies setzen, um einen Kauf unserer Empfehlung zuzuordnen. Dafür sind der jeweilige Anbieter und das Netzwerk verantwortlich; es gelten deren Datenschutzerklärungen. Wir erfahren nicht, wer du bist, sondern nur, dass ein Kauf vermittelt wurde.</p>
+    <h2>6. Kontakt per E-Mail</h2>
+    <p>Schreibst du uns, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag lit. b). E-Mails an {site.contactEmail} werden über Cloudflare an unser Postfach weitergeleitet. Wir löschen Nachrichten, sobald das Anliegen erledigt ist und keine Aufbewahrungspflicht besteht.</p>
+    <h2>7. Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dazu an die Adresse oben. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der spanischen Agencia Española de Protección de Datos (aepd.es) oder bei der Behörde an deinem Wohnort.</p>
+    <h2>8. Stand</h2>
+    <p>November 2026. Wenn wir Funktionen ergänzen, etwa einen Newsletter oder eine cookielose Reichweitenmessung, passen wir diese Erklärung vorher an.</p>
+  </div>
+</Base>

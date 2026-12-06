@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import Hall from '../components/Hall.astro';
+import PickCard from '../components/PickCard.astro';
+import '../styles/scene.css';
+import { site, products, brands, homeFaq, brandBySlug, isAd, priceValue } from '../lib/data';
+const affordable = (max: number) => products
+  .filter((p) => { const v = priceValue(p); return v != null && v <= max; })
+  .sort((a, b) => Number(isAd(brandBySlug(b.brand))) - Number(isAd(brandBySlug(a.brand))) || (priceValue(a)! - priceValue(b)!))
+  .slice(0, 4);
+const onlyAff = (list: typeof products) => {
+  const aff = list.filter((p) => isAd(brandBySlug(p.brand)));
+  return aff.length >= 4 ? aff : list;
+};
+const under25 = onlyAff(affordable(25));
+const under50 = onlyAff(affordable(50).filter((p) => !under25.some((x) => x.id === p.id))).slice(0, 4);
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title={`${site.name}: ${site.tagline}`} description={site.description} home schema={[faqSchema]} markdown="/index.md">
+  <Scene />
+  <div class="countdown" data-season>
+    <p data-show-before="2026-12-07"><strong>Nikolaus.</strong> Kleine Geschenke unter 25 Euro: <a href="/welten/geschenke-unter-25-euro/">zur Wichtelkammer</a></p>
+    <p data-show-from="2026-12-07" hidden>Die Post wird knapp. <a href="/black-friday/">Letzte Einliefertage vor Heiligabend</a></p>
+  </div>
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search).get('now');
+      var now = q ? new Date(q) : new Date();
+      if (isNaN(now.getTime())) now = new Date();
+      var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+      document.querySelectorAll('[data-show-before]').forEach(function (el) { el.hidden = day >= el.getAttribute('data-show-before'); });
+      document.querySelectorAll('[data-show-from]').forEach(function (el) { el.hidden = day < el.getAttribute('data-show-from'); });
+    })();
+  </script>
+  <Hall />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Geschenke unter 25 Euro</h2>
+      <p class="lead">Für Nikolaus, Wichteln und die Nachbarin. Nur Preise, die wir im Shop geprüft haben.</p>
+      <ul class="picks">
+        {under25.map((p) => <PickCard product={p} heading="h3" />)}
+      </ul>
+      <p><a class="btn btn-green" href="/welten/geschenke-unter-25-euro/">Alle unter 25 Euro</a></p>
+      <h2>Geschenke unter 50 Euro</h2>
+      <ul class="picks">
+        {under50.map((p) => <PickCard product={p} heading="h3" />)}
+      </ul>
+      <p><a class="btn btn-outline" href="/welten/geschenke-unter-50-euro/">Alle unter 50 Euro</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap narrow">
+      <h2>So funktioniert's</h2>
+      <ol class="tips">
+        <li>Wir stellen Geschenkideen zusammen und schreiben dazu, warum sie passen.</li>
+        <li>Du klickst auf „Weiter zu …“ und landest im Shop der Marke.</li>
+        <li>Gekauft, bezahlt und verschickt wird nur dort. Wir verkaufen nichts.</li>
+        <li>Manche Links sind Werbelinks. Der Preis für dich bleibt gleich. <a href="/werbehinweis/">Werbehinweis</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-night">
+    <div class="wrap">
+      <h2>In 30 Sekunden zum Geschenk</h2>
+      <p class="lead">Drei Fragen: Für wen? Wie viel? Was mag die Person? Der Geschenk-Finder sucht dir aus {products.length} Geschenken von {brands.length} Marken die passenden heraus. Ohne Konto, ohne Tracking.</p>
+      <p><a class="btn btn-gold" href="/geschenk-finder/">Geschenk-Finder starten <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Warum ohne Amazon?</h2>
+      <p class="lead">Auf Amazon entfallen laut IFH Köln etwa 63 Prozent des deutschen Onlinehandels. Wer anders schenken will, muss lange suchen. Das haben wir übernommen.</p>
+      <div class="grid-3">
+        <div class="fact"><h3>Direkt bei der Marke</h3><p>Jeder Link führt zum Hersteller, zu einer Manufaktur, einem Familienbetrieb oder einem Fachhändler in Deutschland, Österreich oder der Schweiz.</p></div>
+        <div class="fact"><h3>Ehrliche Angaben</h3><p>Preise stehen nur mit Prüfdatum da. Keine erfundenen Rabatte, keine Sternebewertungen, keine nachgebauten Produktfotos.</p></div>
+        <div class="fact"><h3>Auch gebraucht</h3><p>39 Prozent haben schon ein gebrauchtes Weihnachtsgeschenk gemacht (Sellpy/HDE 2025). Die Fundgrube sammelt geprüfte Second-Hand-Händler.</p></div>
+      </div>
+      <p class="small" style="margin-top:1rem">So arbeiten wir: Eine KI recherchiert Marken und Produkte, Daniel wählt aus und gibt frei. <a href="/ueber-uns/">Mehr über uns</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap narrow">
+      <h2>Häufige Fragen</h2>
+      <div class="faq">
+        {homeFaq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+</Base>

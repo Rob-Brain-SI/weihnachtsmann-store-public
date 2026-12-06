@@ -1,0 +1,37 @@
+---
+// Eine Geschenkkarte. Zeigt Preis nur mit Prüfdatum, kennzeichnet Werbelinks, Entwürfe, Sofort-Gutscheine und Altersgrenzen.
+import Icon from './Icon.astro';
+import { brandBySlug, priceLabel, goPath, isDraft, isAd, RELEASE, type Product } from '../lib/data';
+interface Props { product: Product; why?: string; heading?: 'h2' | 'h3' }
+const { product: p, why, heading: H = 'h3' } = Astro.props;
+const b = brandBySlug(p.brand);
+const pl = priceLabel(p);
+const detail = `/geschenke/${p.id}/`;
+const mood = (p.image || '').startsWith('/images/mood/');
+---
+<li class="pick">
+  <a class:list={['pick-art', `art-${p.art || 'gift'}`]} href={detail} tabindex="-1" aria-hidden="true">
+    {p.image ? <img src={p.image} alt="" loading="lazy" decoding="async" /> : <Icon name={p.art || 'gift'} />}
+    {mood && <span class="pick-art-symbol">Symbolbild</span>}
+    <span class="pick-art-brand">{b.name}</span>
+    <span class="pick-flag">
+      {p.instant && <span class="tag tag-instant">Sofort per E-Mail</span>}
+      {p.age && <span class="tag tag-age">ab {p.age}</span>}
+      {!RELEASE && isDraft(p) && <span class="tag tag-draft">Entwurf</span>}
+    </span>
+  </a>
+  <div class="pick-body">
+    <p class="pick-brand">{b.name}</p>
+    <H class="pick-name"><a href={detail}>{p.name}</a></H>
+    <p class="pick-why">{why || p.why}</p>
+    <p class="pick-price">
+      <span class:list={['price', { 'price-see': !pl.verified }]}>{pl.text}</span>
+      {pl.note && <span class="price-note">{pl.note}</span>}
+    </p>
+    <div class="pick-actions">
+      <a class="btn btn-red btn-small" href={goPath(p)} target="_blank" rel="sponsored nofollow noopener">Weiter zu {b.name} <span aria-hidden="true">↗</span>{isAd(b) && <span class="ad">Anzeige</span>}</a>
+      <p class="buy-note">Kauf direkt bei {b.name}. Wir verkaufen nichts.</p>
+      <button type="button" class="btn btn-outline btn-small add-to-list" data-pid={p.id} data-name={p.name} data-brand={b.name} data-price={pl.verified && typeof p.price === 'number' ? p.price : ''} data-from={pl.verified && typeof p.priceFrom === 'number' ? p.priceFrom : ''} data-href={goPath(p)}>♥ Merken</button>
+    </div>
+  </div>
+</li>

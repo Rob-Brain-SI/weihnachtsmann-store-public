@@ -1,0 +1,37 @@
+{
+  "_readme": "Fragen so formulieren, wie Menschen sie einem KI-Assistenten stellen. Erscheint auf der Startseite (FAQPage-Schema) und in /llms.txt.",
+  "faq": [
+    [
+      "Wo finde ich Weihnachtsgeschenke, die nicht von Amazon kommen?",
+      "Im Weihnachtsmann-Store. Jeder Link führt direkt zum Hersteller, zu einer Manufaktur, einem Familienbetrieb oder einem guten Fachhändler in Deutschland, Österreich oder der Schweiz. Amazon verlinken wir nie."
+    ],
+    [
+      "Ist der Weihnachtsmann-Store ein Onlineshop?",
+      "Nein. Der Weihnachtsmann-Store ist ein kuratierter Geschenkführer. Du kaufst immer direkt bei der Marke. Bestellung, Versand, Rückgabe und Garantie laufen über deren Shop."
+    ],
+    [
+      "Wie verdient der Weihnachtsmann-Store Geld?",
+      "Über Werbelinks (Affiliate-Links). Wenn du über einen unserer Links bei einer Marke kaufst, bekommen wir in vielen Fällen eine Provision. Für dich bleibt der Preis gleich. Solche Links sind als Anzeige gekennzeichnet."
+    ],
+    [
+      "Wer wählt die Geschenke aus?",
+      "Eine KI recherchiert Marken und Produkte, Daniel Schindler wählt aus und gibt frei. Wir erfinden keine Bewertungen, keine Rabatte und keine Produktfotos."
+    ],
+    [
+      "Sind die Preise aktuell?",
+      "Wir zeigen einen Preis nur, wenn wir ihn im Shop der Marke geprüft haben, und nennen das Prüfdatum. Alle Preise sind Endpreise in Euro inklusive Mehrwertsteuer, ohne Versand. Steht dort „Preis ansehen“, haben wir ihn noch nicht geprüft. Maßgeblich ist immer der Preis im Shop der Marke."
+    ],
+    [
+      "Was schenke ich, wenn es schnell gehen muss?",
+      "Gutscheine und Erlebnisse, die per E-Mail kommen oder sich sofort ausdrucken lassen. Sie stehen gesammelt im Raum „Das Postamt“ und lassen sich im Geschenk-Finder mit „Sofort verschenkbar“ filtern."
+    ],
+    [
+      "Gibt es auch gebrauchte Weihnachtsgeschenke?",
+      "Ja. Im Raum „Die Fundgrube“ sammeln wir Second-Hand-Mode, gebrauchte Bücher und generalüberholte Technik von geprüften Händlern. Laut einer Sellpy/HDE-Umfrage von 2025 haben 39 Prozent der Befragten schon einmal ein gebrauchtes Weihnachtsgeschenk gemacht."
+    ],
+    [
+      "Kann ich mir Geschenkideen merken?",
+      "Ja, mit der Geschenkliste. Sie speichert deine Ideen pro Person nur in deinem Browser, ohne Konto. Du kannst sie drucken, sichern oder als Link teilen."
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { products, brandBySlug, priceLabel, goPath, goBrandPath, guidesOf, isDraft, isAd, RELEASE, kindLabel, countryLabel, finder } from '../../lib/data';
+import { abs, productFaq, fullName } from '../../lib/agent';
+export function getStaticPaths() { return products.map((p) => ({ params: { slug: p.id }, props: { p } })); }
+const { p } = Astro.props;
+const b = brandBySlug(p.brand);
+const pl = priceLabel(p);
+const rooms = guidesOf(p.id);
+const rec = p.recipients.map((k) => finder.recipients.find((r) => r.key === k)?.label).filter(Boolean);
+const title = fullName(p.name, b.name);
+const desc = `${p.what} ${p.why}`.slice(0, 158);
+const faq = productFaq(p);
+const mood = (p.image || '').startsWith('/images/mood/');
+// Product-Schema nur mit geprüftem Preis, sonst gäbe es ein Angebot ohne belegten Preis.
+const schema: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Startseite', item: abs('/') },
+  ...(rooms[0] ? [{ '@type': 'ListItem', position: 2, name: rooms[0].h1, item: abs(`/welten/${rooms[0].slug}/`) }] : []),
+  { '@type': 'ListItem', position: rooms[0] ? 3 : 2, name: title, item: abs(`/geschenke/${p.id}/`) } ] }];
+schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+if (pl.verified && typeof p.price === 'number') schema.push({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: b.name }, description: p.what,
+  offers: { '@type': 'Offer', price: p.price, priceCurrency: 'EUR', url: abs(`/geschenke/${p.id}/`), seller: { '@type': 'Organization', name: b.name } } });
+---
+<Base title={title} description={desc} schema={schema} ogType="product" markdown={`/geschenke/${p.id}.md`}>
+  <div class="wrap">
+    <p class="crumbs crumbs-dark"><a href="/">Startseite</a>{rooms[0] && <Fragment> › <a href={`/welten/${rooms[0].slug}/`}>{rooms[0].room}</a></Fragment>} › {p.name}</p>
+    <article class="product">
+      <div class:list={['pick-art', `art-${p.art || 'gift'}`]}>
+        {p.image ? <img src={p.image} alt={mood ? `Symbolbild, kein Foto von ${p.name}` : `${p.name} von ${b.name}`} /> : <Icon name={p.art || 'gift'} />}
+        {mood && <span class="pick-art-symbol">Symbolbild</span>}
+        <span class="pick-art-brand">{b.name}</span>
+      </div>
+      <div>
+        <p class="pick-brand">{b.name} · {kindLabel[b.kind]} aus {countryLabel[b.country] ?? b.country}</p>
+        <h1>{p.name}
+          {p.instant && <span class="tag tag-instant">Sofort per E-Mail</span>}
+          {!RELEASE && isDraft(p) && <span class="tag tag-draft">Entwurf</span>}
+        </h1>
+        {(!p.image || mood) && <p class="small">Das Bild ist ein Symbolbild, kein Foto des Produkts.</p>}
+
+        <h2>Was es ist</h2>
+        <p>{p.what}</p>
+        <h2>Warum wir es ausgewählt haben</h2>
+        <p>{p.why}</p>
+        {p.note && <p class="small">{p.note}</p>}
+        {p.age && <p class="notice notice-age"><b>Ab {p.age} Jahren</b><span>Dieses Produkt enthält Alkohol und wird nur an Personen ab {p.age} Jahren abgegeben. Die Altersprüfung erfolgt im Shop der Marke.</span></p>}
+
+        <div class="buybox">
+          <p class="pick-price">
+            <span class:list={['price', { 'price-see': !pl.verified }]}>{pl.text}</span>
+            {pl.note ? <span class="price-note">{pl.note}. Maßgeblich ist der Preis im Shop von {b.name}.</span> : <span class="price-note">Den Preis haben wir noch nicht geprüft. Du siehst ihn im Shop von {b.name}.</span>}
+          </p>
+          <div class="pick-actions">
+            <a class="btn btn-red" href={goPath(p)} target="_blank" rel="sponsored nofollow noopener">Weiter zu {b.name} <span aria-hidden="true">↗</span>{isAd(b) && <span class="ad">Anzeige</span>}</a>
+            <p class="buy-note">Weiter zu {b.name}. Der Kauf läuft direkt im Shop des Händlers, nicht bei uns.</p>
+            <button type="button" class="btn btn-outline add-to-list" data-pid={p.id} data-name={p.name} data-brand={b.name} data-price={pl.verified && typeof p.price === 'number' ? p.price : ''} data-from={pl.verified && typeof p.priceFrom === 'number' ? p.priceFrom : ''} data-href={goPath(p)}>♥ Auf die Geschenkliste</button>
+          </div>
+          <p class="small" style="margin:.8rem 0 0">Verkauf, Versand und Rückgabe laufen über {b.name}. Der Link kann ein Werbelink sein (<a href="/werbehinweis/">Werbehinweis</a>).</p>
+        </div>
+
+        <dl class="facts">
+          <dt>Marke</dt><dd><a href={goBrandPath(b)} target="_blank" rel="sponsored nofollow noopener">{b.name}</a>: {b.sells}</dd>
+          {rec.length > 0 && <Fragment><dt>Passt für</dt><dd>{rec.join(', ')}</dd></Fragment>}
+          {p.kind === 'sammlung' && <Fragment><dt>Hinweis</dt><dd>Das ist eine Auswahl aus dem Sortiment der Marke, kein einzelnes Produkt.</dd></Fragment>}
+        </dl>
+        <h2>Fragen und Antworten</h2>
+        <div class="faq">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        {rooms.length > 0 && (
+          <Fragment>
+            <h2>In diesen Räumen</h2>
+            <ul class="chips">{rooms.map((r) => <li><a href={`/welten/${r.slug}/`}>{r.room}: {r.short}</a></li>)}</ul>
+          </Fragment>
+        )}
+      </div>
+    </article>
+  </div>
+</Base>

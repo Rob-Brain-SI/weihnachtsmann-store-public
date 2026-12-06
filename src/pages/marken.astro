@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands, products, kindLabel, countryLabel, goBrandPath, isAd } from '../lib/data';
+const list = brands.filter((b) => products.some((p) => p.brand === b.slug)).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+---
+<Base title="Alle Marken" description={`Alle ${list.length} Marken im Weihnachtsmann-Store: Hersteller, Manufakturen, Familienbetriebe und Fachhändler aus Deutschland, Österreich und der Schweiz.`}>
+  <div class="wrap" style="padding-bottom:3rem">
+    <p class="crumbs crumbs-dark"><a href="/">Startseite</a> › Marken</p>
+    <h1>Alle Marken</h1>
+    <p class="lead">Bei diesen {list.length} Marken kaufst du direkt. Wir nennen, was sie verkaufen und woher sie kommen. Als Manufaktur oder Familienbetrieb bezeichnen wir eine Marke nur, wenn sie das selbst angibt.</p>
+    <ul class="brandlist">
+      {list.map((b) => (
+        <li class="brandcard">
+          <h2>{b.name}</h2>
+          <p class="small">{kindLabel[b.kind]} · {countryLabel[b.country] ?? b.country}</p>
+          <p>{b.sells}</p>
+          <ul class="chips" style="margin-bottom:.7rem">{products.filter((p) => p.brand === b.slug).map((p) => <li><a href={`/geschenke/${p.id}/`}>{p.name}</a></li>)}</ul>
+          <a class="btn btn-outline btn-small" href={goBrandPath(b)} target="_blank" rel="sponsored nofollow noopener">Zum Shop ↗{isAd(b) && <span class="ad">Anzeige</span>}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

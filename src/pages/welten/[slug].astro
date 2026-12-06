@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PickCard from '../../components/PickCard.astro';
+import Icon from '../../components/Icon.astro';
+import { guides, productById, brandBySlug, dateDE, groupLabel, RELEASE, isDraft, site } from '../../lib/data';
+import { abs } from '../../lib/agent';
+export function getStaticPaths() { return guides.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props;
+const picks = g.picks.map((pk) => ({ p: productById(pk.product)!, why: pk.why }));
+const drafts = picks.filter((x) => isDraft(x.p)).length;
+const hasAge = picks.some((x) => x.p.age);
+const others = guides.filter((x) => x.group === g.group && x.slug !== g.slug).slice(0, 8);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Startseite', item: abs('/') },
+    { '@type': 'ListItem', position: 2, name: 'Geschenkwelten', item: abs('/welten/') },
+    { '@type': 'ListItem', position: 3, name: g.h1, item: abs(`/welten/${g.slug}/`) } ] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: g.h1, numberOfItems: picks.length, itemListElement: picks.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: `${x.p.name} (${brandBySlug(x.p.brand).name})`, url: abs(`/geschenke/${x.p.id}/`) })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={g.title} description={g.description} schema={schema} markdown={`/welten/${g.slug}.md`} ogType="article">
+  <header class="roomhead" style={`--c:${g.color}`}>
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="/">Startseite</a> › <a href="/welten/">Geschenkwelten</a> › {g.short}</p>
+        <p class="roomtag"><Icon name={g.icon} /> {g.room}</p>
+        <h1>{g.h1}</h1>
+        <p>{g.description}</p>
+      </div>
+      <div class="roomwin" aria-hidden="true"><Icon name={g.icon} /></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="narrow" style="margin-top:1.8rem">
+      {g.intro.map((t) => <p>{t}</p>)}
+      <p class="small">Stand: {dateDE(g.updated)} · {groupLabel[g.group]}</p>
+    </div>
+
+    <p class="notice"><b>Anzeige</b><span>Links zu den Marken können Werbelinks sein. Kaufst du darüber, erhalten wir eine Provision, der Preis bleibt gleich. Preise sind Endpreise inkl. MwSt., zzgl. Versand. <a href="/werbehinweis/">Werbehinweis</a></span></p>
+    {!RELEASE && drafts > 0 && <p class="notice notice-draft"><b>Vorschau</b><span>{drafts} von {picks.length} Geschenken sind Entwürfe: Link und Preis sind noch nicht geprüft. Live erscheinen nur geprüfte Geschenke.</span></p>}
+    {hasAge && <p class="notice notice-age"><b>Jugendschutz</b><span>Alkohol wird nur an Erwachsene abgegeben: Bier und Wein ab 16, Spirituosen ab 18 Jahren. Die Altersprüfung erfolgt im Shop der Marke.</span></p>}
+
+    {picks.length ? (
+      <ul class="picks">
+        {picks.map((x) => <PickCard product={x.p} why={x.why} heading="h2" />)}
+      </ul>
+    ) : (
+      <div class="fact" style="margin:1.6rem 0">
+        <h2 style="margin-top:0">Dieser Raum wird gerade eingeräumt</h2>
+        <p>Hier erscheinen Geschenke, sobald wir ihren Preis im Shop der Marke geprüft haben. Bis dahin hilft dir der <a href="/geschenk-finder/">Geschenk-Finder</a>.</p>
+      </div>
+    )}
+
+    {g.tips?.length > 0 && (
+      <section class="narrow">
+        <h2>Tipps vom Weihnachtsmann</h2>
+        <ul class="tips">{g.tips.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    <section class="narrow">
+      <h2>Häufige Fragen</h2>
+      <div class="faq">{g.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+
+    <section style="padding:2.4rem 0 3.2rem">
+      <h2>Weitere Räume</h2>
+      <ul class="chips">
+        {others.map((o) => <li><a href={`/welten/${o.slug}/`}>{o.room}: {o.short}</a></li>)}
+        <li><a href="/welten/">Alle {guides.length} Räume</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

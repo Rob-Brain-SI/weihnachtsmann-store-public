@@ -1,0 +1,29 @@
+# Baut die Seite bei jedem Push (ohne Deploy) und prüft einmal pro Woche alle Links.
+# Deploy macht Cloudflare Pages selbst, sobald das Repository dort verbunden ist (docs/DEPLOY.md).
+name: Prüfen
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run abnahme
+  # Link-Check: wöchentlich, von Hand und bei jedem Push auf einen Arbeits-Branch (nicht main).
+  # Bricht den Lauf nicht ab: Manche Shops sperren Rechenzentren (403), das ist kein toter Link.
+  links:
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run check-links

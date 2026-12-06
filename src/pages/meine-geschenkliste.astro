@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Meine Geschenkliste" description="Geschenkideen pro Person sammeln, Budget im Blick behalten, drucken oder als Link teilen. Ohne Konto, gespeichert nur in deinem Browser." noindex>
+  <div class="wrap" style="padding-bottom:3rem">
+    <p class="crumbs crumbs-dark no-print"><a href="/">Startseite</a> › Meine Geschenkliste</p>
+    <h1>Meine Geschenkliste</h1>
+    <p class="lead no-print">Sammle Ideen pro Person und behalte das Budget im Blick. Die Liste liegt nur in deinem Browser, ohne Konto. Zum Mitnehmen kannst du sie sichern, drucken oder als Link teilen.</p>
+
+    <p class="notice" data-gl-shared hidden><b>Geteilte Liste</b><span>Du siehst eine Liste, die jemand mit dir geteilt hat. <button type="button" class="btn btn-small btn-green" data-gl-import>In meine Liste übernehmen</button></span></p>
+
+    <form class="gl-form no-print" data-gl-personform data-gl-addperson>
+      <label>Name <input type="text" name="name" required maxlength="60" placeholder="z. B. Oma Inge" autocomplete="off" /></label>
+      <label>Wer ist das? <select name="rel"><option>Familie</option><option>Partnerin/Partner</option><option>Freunde</option><option>Kollegen</option><option>Kinder</option><option>Haustier</option></select></label>
+      <label>Budget in € <input type="number" name="budget" min="0" step="1" inputmode="decimal" placeholder="optional" /></label>
+      <button class="btn btn-green" type="submit">+ Person</button>
+    </form>
+
+    <div data-gl-summary></div>
+    <div class="gl-toolbar no-print" data-gl-toolbar>
+      <button type="button" class="btn btn-small btn-outline" data-gl-print>Drucken</button>
+      <button type="button" class="btn btn-small btn-outline" data-gl-share>Link zum Teilen kopieren</button>
+      <button type="button" class="btn btn-small btn-outline" data-gl-export>Sicherung speichern</button>
+      <button type="button" class="btn btn-small btn-outline" data-gl-importbtn>Sicherung laden</button>
+      <button type="button" class="btn btn-small btn-ghost" data-gl-clear>Liste löschen</button>
+      <input type="file" accept="application/json,.json" data-gl-file hidden />
+    </div>
+    <p class="small" data-gl-share-msg hidden></p>
+    <p class="gl-empty" data-gl-empty>Noch niemand auf der Liste. Lege oben die erste Person an oder tippe bei einem Geschenk auf „♥ Merken“.</p>
+    <div data-gl-list></div>
+  </div>
+</Base>

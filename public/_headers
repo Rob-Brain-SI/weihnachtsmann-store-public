@@ -1,0 +1,42 @@
+# Cloudflare Pages – HTTP-Header. Weiterleitungen aus _redirects laufen vor diesen Headern.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/media/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/scripts/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/go/*
+  X-Robots-Tag: noindex, nofollow
+
+/meine-geschenkliste/
+  X-Robots-Tag: noindex
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/llms-full.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/catalog.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/welten/*.md
+  Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600

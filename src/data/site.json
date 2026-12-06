@@ -1,0 +1,43 @@
+{
+  "name": "Weihnachtsmann-Store",
+  "domain": "https://www.weihnachtsmann.store",
+  "tagline": "Der Geschenkführer ohne Amazon",
+  "description": "Weihnachtsgeschenke direkt von Herstellern, Manufakturen und Familienbetrieben aus Deutschland, Österreich und der Schweiz. Kuratierte Geschenkwelten, Geschenk-Finder und Geschenkliste. Kein Shop, kein Amazon.",
+  "language": "de-DE",
+  "currency": "EUR",
+  "market": "Deutschland, Österreich, Schweiz",
+  "owner": {
+    "name": "Daniel Schindler",
+    "address": "[REDACTED IN REPO - see live Impressum]",
+    "nif": "[REDACTED IN REPO - see live Impressum]",
+    "idType": "NIF (NIE)",
+    "status": "Selbstständig (autónomo) in Spanien"
+  },
+  "contactEmail": "post@weihnachtsmann.store",
+  "_contactEmail_readme": "Einzige Stelle für die Kontakt-E-Mail (Impressum, Datenschutz, Über uns, Werbehinweis). Läuft als Cloudflare-E-Mail-Weiterleitung.",
+  "christmas": {
+    "_readme": "Countdown: date = Heiligabend (in DACH wird am 24.12. beschert); lastMinuteFrom = ab diesem Tag wirbt das Banner für Gutscheine zum Sofort-Ausdrucken; seeYouUntil = bis dahin 'Bis nächstes Jahr', danach Banner aus. Zum Testen ?now=2026-12-20T10:00 an die URL hängen.",
+    "date": "2026-12-24",
+    "lastMinuteFrom": "2026-12-17",
+    "seeYouUntil": "2027-01-06"
+  },
+  "affiliate": {
+    "_readme": "Publisher-IDs erst nach der Zulassung eintragen. Solange ein Wert leer ist, verlinkt /go/ direkt auf die Marke (ohne Tracking).",
+    "awinId": "3156872",
+    "adcellId": ""
+  },
+  "hero": {
+    "_readme": "Sobald Daniel Veo-Clips liefert: Dateien nach public/media/ legen und hier eintragen. Leer = animierte SVG-Szene. poster = Standbild für langsame Verbindungen und reduzierte Bewegung.",
+    "video": "",
+    "videoMobile": "",
+    "poster": ""
+  },
+  "hosting": {
+    "provider": "Cloudflare Pages",
+    "company": "Cloudflare, Inc.",
+    "address": "101 Townsend St, San Francisco, CA 94107, USA",
+    "privacyUrl": "https://www.cloudflare.com/privacypolicy/",
+    "dpaUrl": "https://www.cloudflare.com/cloudflare-customer-dpa/"
+  },
+  "indexNowKey": "be57ce570776e752940ab1541f3c13f4"
+}

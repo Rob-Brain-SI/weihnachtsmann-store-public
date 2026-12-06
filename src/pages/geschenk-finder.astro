@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { finder, products, brands } from '../lib/data';
+const arts = [...new Set(products.map((p) => p.art || 'gift')), 'gift'];
+---
+<Base title="Geschenk-Finder" description="Drei Fragen, passende Weihnachtsgeschenke: für wen, welches Budget, welche Interessen. Direkt von Herstellern und Manufakturen, ohne Amazon.">
+  <div class="wrap" style="padding-bottom:3rem">
+    <p class="crumbs crumbs-dark"><a href="/">Startseite</a> › Geschenk-Finder</p>
+    <h1>Geschenk-Finder</h1>
+    <p class="lead">Drei Fragen, dann zeigen wir dir passende Geschenke aus {products.length} Ideen von {brands.length} Marken. Alles läuft in deinem Browser.</p>
+
+    <form class="gf" data-gf-form onsubmit="return false">
+      <fieldset>
+        <legend>1. Für wen suchst du?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r" value="any" checked /><span>Egal</span></label>
+          {finder.recipients.map((r) => <label class="opt"><input type="radio" name="r" value={r.key} /><span>{r.label}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Wie viel möchtest du ausgeben? <small>(Budget filtert nur Geschenke mit geprüftem Preis)</small></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="b" value="any" checked /><span>Egal</span></label>
+          {finder.budgets.map((b) => <label class="opt"><input type="radio" name="b" value={b.key} /><span>{b.label}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Was mag die Person? <small>(mehrere möglich)</small></legend>
+        <div class="opts">
+          {finder.interests.map((i) => <label class="opt"><input type="checkbox" name="i" value={i.key} /><span>{i.label}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="gf-actions">
+        <button type="button" class="btn btn-red" data-gf-go>Geschenke zeigen <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-outline" data-gf-shuffle hidden>Andere Ideen</button>
+        <button type="button" class="btn btn-ghost" data-gf-reset>Zurücksetzen</button>
+      </div>
+      <p class="gl-error" data-gf-error hidden>Der Katalog konnte nicht geladen werden. Bitte lade die Seite neu.</p>
+    </form>
+
+    <section class="gf-results" data-gf-results hidden aria-live="polite">
+      <h2 data-gf-title></h2>
+      <p class="small" data-gf-note></p>
+      <ul class="picks" data-gf-grid></ul>
+    </section>
+  </div>
+  {arts.map((a) => <template data-gf-icon={a}><Icon name={a} /></template>)}
+  <script type="application/json" id="gf-config" set:html={JSON.stringify(finder)} />
+  <script is:inline src="/scripts/gift-finder.js" defer></script>
+</Base>

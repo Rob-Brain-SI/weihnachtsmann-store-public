@@ -1,0 +1,28 @@
+# Preis-Check: täglich in der Saison, schreibt docs/PREISCHECK.md und öffnet einen Pull Request zum Ansehen.
+# Ändert keine Produktdaten. Übernommen wird nur nach Prüfung (npm run add -- price …).
+name: Preise
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 6 * 11,12 *'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  preise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: aufbau }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run preischeck
+      - name: Pull Request mit dem Bericht
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet docs/PREISCHECK.md && exit 0
+          b="preischeck-$(date +%F)"
+          git config user.name "Preis-Check"; git config user.email "actions@github.com"
+          git switch -c "$b" && git add docs/PREISCHECK.md && git commit -qm "Preis-Check $(date +%F)" && git push -q origin "$b"
+          gh pr create --base aufbau --head "$b" --title "Preis-Check $(date +%F)" --body-file docs/PREISCHECK.md || true

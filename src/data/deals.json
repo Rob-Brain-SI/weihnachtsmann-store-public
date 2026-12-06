@@ -1,0 +1,7 @@
+{
+  "_readme": "Nur echte, auf der Seite der Marke geprüfte Aktionen eintragen. Jeder Deal braucht source (URL der Aktionsseite) und checkedAt. Keine Streichpreise ohne Beleg. Leere Liste = Seite zeigt ehrlichen Hinweis 'noch keine Aktionen'.",
+  "blackFriday": "2026-11-27",
+  "cyberMonday": "2026-11-30",
+  "lastUpdated": "2026-11-11",
+  "deals": []
+}

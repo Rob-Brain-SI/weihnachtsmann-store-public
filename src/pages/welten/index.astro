@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hall from '../../components/Hall.astro';
+import '../../styles/scene.css';
+import { guides, site } from '../../lib/data';
+import { abs } from '../../lib/agent';
+const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Geschenkwelten', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.h1, url: abs(`/welten/${g.slug}/`) })) };
+---
+<Base title="Alle Geschenkwelten" description={`Alle ${guides.length} Geschenkwelten im ${site.name}: Weihnachtsgeschenke nach Mensch, Thema und Budget, direkt von Herstellern und Manufakturen.`} schema={[list]}>
+  <div class="wrap">
+    <p class="crumbs crumbs-dark"><a href="/">Startseite</a> › Geschenkwelten</p>
+    <h1>Alle Geschenkwelten</h1>
+    <p class="lead">Das Haus des Weihnachtsmanns hat {guides.length} Räume. Hinter jeder Tür liegen Geschenke für einen Menschen, ein Thema oder ein Budget.</p>
+  </div>
+  <Hall id="raeume" heading={false} />
+</Base>

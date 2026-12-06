@@ -1,0 +1,43 @@
+---
+// Die Diele: jede Tür ist eine Geschenkwelt (Guide). Reihenfolge und Gruppen kommen aus guides.json.
+import Icon from './Icon.astro';
+import { guides, groupLabel } from '../lib/data';
+interface Props { id?: string; heading?: boolean }
+const { id = 'welten', heading = true } = Astro.props;
+const groups = ['empfaenger', 'thema', 'budget'].map((key) => ({ key, items: guides.filter((g) => g.group === key) }));
+const bulbs = ['#ff5a5a', '#ffd166', '#4ecf8b', '#6bb6ff'];
+---
+<section class="hall" id={id} aria-labelledby={`${id}-h`}>
+  <svg class="garland" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 6c100 40 200 40 300 0s200 40 300 0 200 40 300 0 200 40 300 0" fill="none" stroke="#1f6b4a" stroke-width="7" stroke-linecap="round" />
+    <path d="M0 6c100 40 200 40 300 0s200 40 300 0 200 40 300 0 200 40 300 0" fill="none" stroke="#2f8a5f" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" />
+    {Array.from({ length: 24 }, (_, i) => { const x = 25 + i * 50; const y = 6 + Math.abs(Math.sin(((x % 300) / 300) * Math.PI)) * 30; return <circle cx={x} cy={y + 7} r="5" fill={bulbs[i % 4]} class="bulb" style={`animation-delay:${(i % 6) * 0.3}s`} />; })}
+  </svg>
+  <div class="wrap">
+    {heading && (
+      <div class="hall-head">
+        <h2 id={`${id}-h`}>Tritt ein. Hinter jeder Tür liegt eine Geschenkwelt.</h2>
+        <p>{guides.length} Räume, sortiert nach Mensch, Thema und Budget. Such dir eine Tür aus.</p>
+      </div>
+    )}
+    {groups.map((grp) => (
+      <div class="hall-group">
+        <h3>{groupLabel[grp.key]}</h3>
+        <div class="doors">
+          {grp.items.map((g) => (
+            <a class="doorcard" href={`/welten/${g.slug}/`} style={`--c:${g.color}`}>
+              <span class="doorframe">
+                <span class="doorleaf">
+                  <span class="doorwin"><Icon name={g.icon} /></span>
+                  <span class="doorplate">{g.room}</span>
+                </span>
+              </span>
+              <span class="doormat">{g.short}</span>
+              <span class="doorcount">{g.picks.length ? `${g.picks.length} ${g.picks.length === 1 ? 'Geschenk' : 'Geschenke'}` : 'wird eingeräumt'}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

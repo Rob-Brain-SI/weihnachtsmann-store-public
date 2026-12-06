@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/data';
+const o = site.owner;
+---
+<Base title="Impressum" description={`Impressum des ${site.name}: Betreiber, Anschrift und Kontakt.`}>
+  <div class="wrap narrow prose">
+    <h1>Impressum</h1>
+    <p>Anbieterkennzeichnung nach Art. 10 des spanischen Gesetzes 34/2002 (LSSI-CE) und § 5 DDG.</p>
+    <h2>Betreiber</h2>
+    <address>
+      {o.name}<br />
+      {o.address.split(', ').map((l) => <Fragment>{l}<br /></Fragment>)}
+    </address>
+    {o.status && <p>{o.status}</p>}
+    <p>Steuernummer {o.idType}: {o.nif}</p>
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p>{o.name}, Anschrift wie oben.</p>
+    <h2>Was diese Seite ist</h2>
+    <p>Der {site.name} ist ein redaktioneller Geschenkführer und kein Onlineshop. Wir verkaufen keine Waren. Kaufverträge kommen ausschließlich zwischen dir und dem jeweiligen Anbieter zustande, zu dessen Bedingungen.</p>
+    <h2>Werbelinks</h2>
+    <p>Diese Seite enthält Werbelinks (Affiliate-Links). Einzelheiten stehen im <a href="/werbehinweis/">Werbehinweis</a>.</p>
+    <h2>Preise und Angaben</h2>
+    <p>Preise nennen wir nur mit Prüfdatum, als Endpreise in Euro inklusive Mehrwertsteuer und ohne Versandkosten. Maßgeblich sind immer Preis und Angaben im Shop des Anbieters.</p>
+    <h2>Haftung für Links</h2>
+    <p>Für Inhalte verlinkter fremder Seiten sind deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Erfahren wir von einem Verstoß, entfernen wir den Link.</p>
+    <h2>Streitbeilegung</h2>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div>
+</Base>

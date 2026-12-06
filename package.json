@@ -1,0 +1,27 @@
+{
+  "name": "weihnachtsmann-store",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/validate.mjs",
+    "build": "astro build",
+    "build:release": "RELEASE=1 npm run build && RELEASE=1 node scripts/abnahme.mjs",
+    "preview": "astro preview",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test scripts/links.test.mjs",
+    "add": "node scripts/add.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "abnahme": "node scripts/abnahme.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "bewerbungen": "node scripts/bewerbungen.mjs",
+    "preischeck": "node scripts/preischeck.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "astro": "^7.4.11"
+  }
+}

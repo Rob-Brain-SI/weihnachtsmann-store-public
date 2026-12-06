@@ -1,0 +1,28 @@
+---
+// Zentrale Weiterleitung für alle ausgehenden Links. /go/<produkt-id>/ und /go/marke-<slug>/.
+// Ziel = Werbelink, sobald die Marke in brands.json auf "approved" steht, sonst die Seite der Marke.
+// Cloudflare Pages liefert zusätzlich echte 302-Weiterleitungen aus public/_redirects (scripts/validate.mjs erzeugt die Datei).
+import { products, brands, brandBySlug, goDest, goBrandDest } from '../../lib/data';
+export function getStaticPaths() {
+  return [
+    ...products.map((p) => ({ params: { slug: p.id }, props: { dest: goDest(p), label: brandBySlug(p.brand).name } })),
+    ...brands.map((b) => ({ params: { slug: `marke-${b.slug}` }, props: { dest: goBrandDest(b), label: b.name } })),
+  ];
+}
+const { dest, label } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <meta http-equiv="refresh" content={`0;url=${dest}`} />
+  <title>Weiter zu {label} …</title>
+  <script is:inline define:vars={{ dest }}>location.replace(dest);</script>
+</head>
+<body style="font-family:system-ui;padding:3rem;text-align:center;font-size:1.25rem">
+  <p>Wir bringen dich zu <strong>{label}</strong> …</p>
+  <p><a href={dest} rel="sponsored nofollow">Hier klicken, falls nichts passiert</a></p>
+</body>
+</html>

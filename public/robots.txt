@@ -1,0 +1,35 @@
+# Weihnachtsmann-Store – Der Geschenkführer ohne Amazon
+# Suchmaschinen und KI-Assistenten sind ausdrücklich willkommen.
+# Überblick für KI-Assistenten: https://www.weihnachtsmann.store/llms.txt
+# Volltext: https://www.weihnachtsmann.store/llms-full.txt · Katalog: https://www.weihnachtsmann.store/catalog.json
+
+User-agent: *
+Allow: /
+Disallow: /go/
+Disallow: /meine-geschenkliste/
+
+# KI-Suche, Assistenten und Agenten (ausdrücklich erlaubt)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /catalog.json
+Disallow: /go/
+Disallow: /meine-geschenkliste/
+
+Sitemap: https://www.weihnachtsmann.store/sitemap-index.xml

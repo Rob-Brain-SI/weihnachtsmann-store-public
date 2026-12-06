@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { deals, dateDE, brandBySlug, goBrandPath, brands } from '../lib/data';
+const list = (deals.deals as any[]).filter((d) => d.source && d.checkedAt && brands.some((b) => b.slug === d.brand));
+const title = 'Weihnachts-Aktionen und Lieferfristen 2026';
+const description = 'Geprüfte Weihnachts-Aktionen, sofern im Shop der Marke gesehen, und die offiziellen letzten Einliefertage der Deutschen Post und von DHL vor Heiligabend 2026.';
+---
+<Base {title} {description}>
+  <div class="wrap narrow" style="padding-bottom:3rem">
+    <p class="crumbs crumbs-dark"><a href="/">Startseite</a> › Weihnachts-Aktionen</p>
+    <h1>Weihnachts-Aktionen und Lieferfristen 2026</h1>
+    <p class="lead">Hier stehen nur Aktionen, die wir im Shop der Marke gesehen haben, mit Quelle und Prüfdatum, und die letzten Einliefertage, wenn das Geschenk noch vor Heiligabend ankommen soll.</p>
+    <p class="notice"><b>Unsere Regel</b><span>Keine erfundenen Rabatte und keine Streichpreise ohne Beleg. Steht bei den Aktionen nichts, haben wir noch keine Aktion geprüft.</span></p>
+
+    {list.length ? (
+      <ul class="brandlist" style="grid-template-columns:1fr">
+        {list.map((d) => { const b = brandBySlug(d.brand); return (
+          <li class="brandcard">
+            <h2>{b.name}</h2>
+            <p>{d.text}</p>
+            <p class="small">{d.until ? `Gültig bis ${dateDE(d.until)} · ` : ''}Geprüft am {dateDE(d.checkedAt)} · <a href={d.source} rel="nofollow noopener" target="_blank">Quelle</a></p>
+            <a class="btn btn-red btn-small" href={goBrandPath(b)} target="_blank" rel="sponsored nofollow noopener">Zu {b.name} ↗</a>
+          </li>
+        ); })}
+      </ul>
+    ) : (
+      <div class="fact">
+        <h2 style="margin-top:0">Keine geprüften Aktionen gerade</h2>
+        <p>Sobald Marken aus unseren Geschenkwelten eine nachvollziehbare Aktion haben, tragen wir sie hier ein. Zuletzt geprüft am {dateDE(deals.lastUpdated)}.</p>
+        <p><a class="btn btn-green btn-small" href="/welten/">Zu den Geschenkwelten</a></p>
+      </div>
+    )}
+
+    <h2>Letzte Einliefertage vor Heiligabend</h2>
+    <p>Die Daten gelten für Sendungen der Deutschen Post und von DHL, nicht automatisch für jeden Onlineshop. Viele Marken schließen den Versand früher. Prüfe die Angabe im Shop, bevor du bestellst. Quellen: <a href="https://www.deutschepost.de/de/w/weihnachtspost.html" rel="noopener" target="_blank">Deutsche Post, Weihnachtspost</a> und <a href="https://www.dhl.de/weihnachten" rel="noopener" target="_blank">DHL zu Weihnachten</a>, von uns gelesen am 29. November 2026.</p>
+    <ul class="tips">
+      <li><b>Deutschland, Briefe, Postkarten und Standardpakete:</b> Montag, 21. Dezember 2026.</li>
+      <li><b>Deutschland, Einschreiben und DHL Express:</b> Dienstag, 22. Dezember 2026.</li>
+      <li><b>Briefe in europäische Länder:</b> Mittwoch, 9. Dezember 2026. Briefe in Länder außerhalb Europas: der letzte Einliefertag war laut Deutscher Post der 25. November 2026.</li>
+      <li><b>Pakete in Nachbarländer:</b> Donnerstag, 17. Dezember 2026. In andere europäische Länder: Montag, 14. Dezember 2026. In Länder außerhalb Europas: der letzte Einliefertag war laut DHL der 26. November 2026.</li>
+      <li><b>DHL Express ins europäische Ausland:</b> Dienstag, 22. Dezember 2026. In Länder außerhalb Europas: Freitag, 18. Dezember 2026.</li>
+    </ul>
+    <p>Wenn die Post oder der Shop es zeitlich nicht mehr schaffen: In <a href="/welten/last-minute-gutscheine/">Das Postamt</a> liegen Gutscheine, die oft noch per E-Mail ankommen.</p>
+
+    <h2>Worauf du beim Bestellen achten kannst</h2>
+    <ul class="tips">
+      <li>Notiere dir vorher, was du schenken willst, zum Beispiel in der <a href="/meine-geschenkliste/">Geschenkliste</a>. So kaufst du nur, was du ohnehin gesucht hast.</li>
+      <li>Vergleiche mit dem Preis der letzten Wochen. In der EU muss bei Rabatten der niedrigste Preis der letzten 30 Tage als Vergleich dienen.</li>
+      <li>Rückgabefristen und Versandkosten stehen im Shop der Marke.</li>
+    </ul>
+  </div>
+</Base>

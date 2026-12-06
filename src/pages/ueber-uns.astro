@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, guides, brands } from '../lib/data';
+---
+<Base title="Über uns" description={`Wer den ${site.name} betreibt, wie Geschenke ausgewählt werden und warum es hier keine Amazon-Links gibt.`}>
+  <div class="wrap narrow prose">
+    <h1>Wer hinter dem Weihnachtsmann-Store steckt</h1>
+    <p class="lead">Der Weihnachtsmann hat die Idee geliefert. Betrieben wird die Seite von Daniel Schindler.</p>
+    <h2>Der Betreiber</h2>
+    <p>Ich bin Daniel, Unternehmer, und lebe auf Mallorca. Ich wollte einen deutschsprachigen Geschenkführer, der zeigt, was es neben den großen Marktplätzen gibt: Hersteller, Manufakturen, Familienbetriebe und gute Fachhändler in Deutschland, Österreich und der Schweiz.</p>
+    <h2>Was diese Seite ist</h2>
+    <p>Ein Geschenkführer, kein Shop. Das Haus hat {guides.length} Räume mit Geschenken von derzeit {brands.length} Marken. Du kaufst immer direkt bei der Marke.</p>
+    <h2>Wie ausgewählt wird</h2>
+    <ul>
+      <li>Eine KI recherchiert Marken, Produkte und Partnerprogramme. Ich wähle aus und gebe frei.</li>
+      <li>Jedes Geschenk bekommt einen eigenen Text: was es ist und warum wir es ausgewählt haben.</li>
+      <li>Preise stehen nur mit Prüfdatum da. Ohne geprüften Preis steht „Preis ansehen“.</li>
+      <li>Keine erfundenen Rabatte, keine Sternebewertungen, keine nachgebauten Produktfotos.</li>
+      <li>Wir testen die Produkte nicht selbst.</li>
+    </ul>
+    <h2>Warum ohne Amazon</h2>
+    <p>Auf Amazon entfallen laut IFH Köln etwa 63 Prozent des deutschen Onlinehandels. Dort findet man alles, aber selten den Betrieb dahinter. Diese Seite geht den anderen Weg und verlinkt nur direkt.</p>
+    <h2>Wie die Seite Geld verdient</h2>
+    <p>Über Werbelinks. Einzelheiten stehen im <a href="/werbehinweis/">Werbehinweis</a>.</p>
+    <h2>Kontakt</h2>
+    <p>Du führst eine Manufaktur oder einen Familienbetrieb und möchtest dabei sein? Du hast einen Fehler gefunden? Schreib an <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    <p>Frohe Weihnachten wünschen Daniel und der Weihnachtsmann. 🎄</p>
+  </div>
+</Base>

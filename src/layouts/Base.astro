@@ -1,0 +1,128 @@
+---
+// Grundgerüst jeder Seite: <head> mit SEO/Agenten-Hinweisen, Kopfzeile, Countdown, Fußzeile, Geschenklisten-Dialog.
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/figtree/index.css';
+import '../styles/global.css';
+import { site, RELEASE, draftCount } from '../lib/data';
+import { abs } from '../lib/agent';
+
+interface Props { title: string; description?: string; home?: boolean; noindex?: boolean; schema?: object[]; markdown?: string; ogType?: string }
+const { title, description = site.description, home = false, noindex = false, schema = [], markdown, ogType = 'website' } = Astro.props;
+const canonical = abs(Astro.url.pathname);
+const fullTitle = home ? title : `${title} | ${site.name}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/welten/', label: 'Geschenkwelten' },
+  { href: '/geschenk-finder/', label: 'Geschenk-Finder' },
+  { href: '/black-friday/', label: 'Lieferfristen' },
+];
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.domain, email: site.contactEmail, founder: { '@type': 'Person', name: site.owner.name } };
+const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: ['weihnachtsmann.store', 'Weihnachtsmann Store'], url: site.domain, inLanguage: 'de', description: site.description };
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {(noindex || !RELEASE) && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#081230" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Überblick für KI-Assistenten (llms.txt)" />
+  <link rel="alternate" type="application/json" href="/catalog.json" title="Katalog aller Geschenke (JSON)" />
+  {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Diese Seite als Markdown" />}
+  {[org, web, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body class:list={{ home }}>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="logo" href="/" aria-label={`${site.name}, zur Startseite`}>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17L16 5l13 12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16v11h18V16L16 8z" fill="#a8632f"/><path d="M13 27v-6a3 3 0 016 0v6z" fill="#d23a3a"/><circle cx="16" cy="14" r="2.2" fill="#ffc95f"/></svg>
+        <span>{site.name}</span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a href="/meine-geschenkliste/" aria-current={path.startsWith('/meine-geschenkliste/') ? 'page' : undefined}>Geschenkliste<span class="gl-count" data-gl-count>0</span></a>
+      </nav>
+    </div>
+    <p class="sell-nothing">Wir verkaufen nichts. Du kaufst direkt im Original-Shop des Händlers. Der Preis bleibt gleich, auch wenn der Link ein Werbelink ist.</p>
+  </header>
+  {!home && <div class="countdown" data-countdown hidden></div>}
+
+  <main id="inhalt">
+    <slot />
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-wish">Frohe Weihnachten! 🎄</p>
+          <p>{site.tagline}. Wir verkaufen nichts. Du kaufst direkt bei der Marke.</p>
+        </div>
+        <div>
+          <h2>Entdecken</h2>
+          <ul>
+            <li><a href="/welten/">Alle Geschenkwelten</a></li>
+            <li><a href="/geschenk-finder/">Geschenk-Finder</a></li>
+            <li><a href="/meine-geschenkliste/">Meine Geschenkliste</a></li>
+            <li><a href="/marken/">Alle Marken</a></li>
+            <li><a href="/black-friday/">Lieferfristen</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Über uns</h2>
+          <ul>
+            <li><a href="/ueber-uns/">Wer dahintersteckt</a></li>
+            <li><a href="/werbehinweis/">Werbehinweis</a></li>
+            <li><a href="/impressum/">Impressum</a></li>
+            <li><a href="/datenschutz/">Datenschutz</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot-note">
+        <strong>Anzeige:</strong> Links zu Marken können Werbelinks sein. Kaufst du darüber, erhalten wir eine Provision, der Preis bleibt für dich gleich. <a href="/werbehinweis/">Mehr dazu</a>.
+        Preise sind Endpreise in Euro inkl. MwSt., zzgl. Versand, und nur mit Prüfdatum angegeben. Keine Tracking-Cookies.
+        © {new Date().getFullYear()} {site.owner.name}
+      </p>
+      {!RELEASE && <p class="foot-note"><strong>Vorschau:</strong> {draftCount} Geschenke sind noch Entwürfe (Link und Preis ungeprüft). In der Live-Version erscheinen nur geprüfte Geschenke.</p>}
+    </div>
+  </footer>
+
+  <dialog class="gl-dialog" id="gl-dialog" aria-labelledby="gl-dialog-title">
+    <form id="gl-add-form" method="dialog">
+      <h2 id="gl-dialog-title">Auf die Geschenkliste</h2>
+      <p data-gl-product></p>
+      <fieldset data-gl-people></fieldset>
+      <details class="gl-newperson" data-gl-newperson>
+        <summary>Neue Person anlegen</summary>
+        <div class="gl-newgrid">
+          <label>Name <input type="text" name="newName" maxlength="60" autocomplete="off" /></label>
+          <label>Wer ist das? <select name="newRel"><option>Familie</option><option>Partnerin/Partner</option><option>Freunde</option><option>Kollegen</option><option>Kinder</option><option>Haustier</option></select></label>
+          <label>Budget in € (optional) <input type="number" name="newBudget" min="0" step="1" inputmode="decimal" /></label>
+        </div>
+      </details>
+      <p class="gl-error" data-gl-error hidden>Bitte wähle eine Person oder lege eine neue an.</p>
+      <div class="gl-dialog-actions">
+        <button type="button" class="btn btn-ghost" data-gl-cancel>Abbrechen</button>
+        <button type="submit" class="btn btn-green">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="gl-toast" data-gl-toast role="status" hidden></div>
+
+  <script is:inline define:vars={{ xmas: site.christmas }}>window.__xmas = xmas;</script>
+  <script is:inline src="/scripts/countdown.js" defer></script>
+  <script is:inline src="/scripts/giftlist.js" defer></script>
+</body>
+</html>

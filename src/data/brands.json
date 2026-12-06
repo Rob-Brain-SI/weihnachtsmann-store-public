@@ -1,0 +1,1311 @@
+[
+ {
+  "slug": "jochen-schweizer",
+  "name": "Jochen Schweizer",
+  "url": "https://www.jochen-schweizer.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Erlebnisgeschenke und Erlebnis-Gutscheine, vom Dinner bis zum Fallschirmsprung",
+  "categories": [
+   "Erlebnisse",
+   "Gutscheine"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "11717",
+   "rate": "11 % (Content-Partner)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/11717",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "mydays",
+  "name": "mydays",
+  "url": "https://www.mydays.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Erlebnisgeschenke und Gutscheine für Kurzreisen, Wellness, Genuss und Action",
+  "categories": [
+   "Erlebnisse",
+   "Gutscheine"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14087",
+   "rate": "11 % (Content-Partner)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14087",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Programm gilt laut Awin für DE und AT, CH-Integration möglich."
+  }
+ },
+ {
+  "slug": "wunschgutschein",
+  "name": "WUNSCHGUTSCHEIN",
+  "url": "https://www.wunschgutschein.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Ein Gutschein, der sich bei vielen Partnershops einlösen lässt",
+  "categories": [
+   "Gutscheine"
+  ],
+  "affiliate": {
+   "network": "adcell",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "drittquelle",
+   "source": "https://affi.io/m/wunschgutschein",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "tonies",
+  "name": "tonies",
+  "url": "https://tonies.com/de-de/",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Toniebox und Hörfiguren für Kinder",
+  "categories": [
+   "Spielzeug",
+   "Hörspiele"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "unbekannt",
+   "source": "",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Kein Programm für Deutschland gefunden (USA: Impact/FlexOffers, UK bei Awin geschlossen; Drittquelle affi.io). Verlinkung ohne Provision."
+  }
+ },
+ {
+  "slug": "haba",
+  "name": "HABA",
+  "url": "https://www.haba-play.com/de_DE/",
+  "country": "DE",
+  "kind": "familienbetrieb",
+  "sells": "Holzspielzeug, Kinderspiele und Babyspielzeug aus Bad Rodach",
+  "categories": [
+   "Spielzeug",
+   "Spiele"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "26709",
+   "rate": "6 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/26709",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "steiff",
+  "name": "Steiff",
+  "url": "https://www.steiff.com/de-de/",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Teddybären und Kuscheltiere mit dem Knopf im Ohr",
+  "categories": [
+   "Spielzeug",
+   "Sammlerstücke"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "unbekannt",
+   "source": "",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Kein Partnerprogramm gefunden (Suche 11.11.2026). Verlinkung ohne Provision."
+  }
+ },
+ {
+  "slug": "wunderwunsch",
+  "name": "Wunderwunsch",
+  "url": "https://www.wunderwunsch.de",
+  "country": "DE",
+  "kind": "manufaktur",
+  "sells": "Personalisierte Baby- und Kindergeschenke aus einer Manufaktur bei Dresden",
+  "categories": [
+   "Personalisiert",
+   "Baby & Kind"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "128307",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/128307",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Laut Awin-Profil: eigene Manufaktur bei Dresden."
+  }
+ },
+ {
+  "slug": "lebkuchen-schmidt",
+  "name": "Lebkuchen-Schmidt",
+  "url": "https://www.lebkuchen-schmidt.com",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Nürnberger Lebkuchen, Gebäck und Geschenktruhen",
+  "categories": [
+   "Feinkost",
+   "Weihnachtsgebäck"
+  ],
+  "affiliate": {
+   "network": "webgains",
+   "programId": "",
+   "rate": "8 % (Drittquelle)",
+   "cookieDays": 30,
+   "sourceType": "drittquelle",
+   "source": "https://affi.io/m/lebkuchen-schmidt-de",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Awin-Programm laut Drittquelle geschlossen, Webgains offen."
+  }
+ },
+ {
+  "slug": "zotter",
+  "name": "Zotter Schokolade",
+  "url": "https://www.zotter.at",
+  "country": "AT",
+  "kind": "familienbetrieb",
+  "sells": "Handgeschöpfte Schokoladen, Bean-to-Bar, in Bio- und Fair-Qualität aus der Steiermark",
+  "categories": [
+   "Feinkost",
+   "Schokolade"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14396",
+   "rate": "2–4,25 % (laut Awin-Profil)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14396",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Niedrige Provision. Wegen Qualität und Bekanntheit im Sortiment, nicht als Aufmacher."
+  }
+ },
+ {
+  "slug": "ankerkraut",
+  "name": "Ankerkraut",
+  "url": "https://www.ankerkraut.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Gewürze, Gewürzmischungen und Geschenksets aus Hamburg",
+  "categories": [
+   "Feinkost",
+   "Kochen"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "127917",
+   "rate": "8 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/127917",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Laut Drittquelle auch bei Adcell."
+  }
+ },
+ {
+  "slug": "coffee-circle",
+  "name": "Coffee Circle",
+  "url": "https://www.coffeecircle.com",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Direkt gehandelter Kaffee aus eigener Berliner Rösterei, dazu Zubehör",
+  "categories": [
+   "Feinkost",
+   "Kaffee"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14018",
+   "rate": "ungeprüft",
+   "cookieDays": 60,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14018",
+   "checkedAt": "2026-11-11",
+   "status": "approved",
+   "approvedAt": "2026-12-05"
+  }
+ },
+ {
+  "slug": "berliner-kaffeeroesterei",
+  "name": "Berliner Kaffeerösterei",
+  "url": "https://www.berliner-kaffeeroesterei.de",
+  "country": "DE",
+  "kind": "manufaktur",
+  "sells": "Handwerklich geröstete Spezialitätenkaffees, Tees und Schokoladen aus eigener Manufaktur",
+  "categories": [
+   "Feinkost",
+   "Kaffee"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "25012",
+   "rate": "5 % (ab 500 € Warenkorb pauschal 50 €)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/25012",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "zwilling",
+  "name": "ZWILLING",
+  "url": "https://www.zwilling.com/de/",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Messer, Kochgeschirr und Küchenhelfer aus Solingen",
+  "categories": [
+   "Kochen",
+   "Messer"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14525",
+   "rate": "8 % (6,4 % mit Gutschein)",
+   "cookieDays": 60,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14525",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "manufactum",
+  "name": "Manufactum",
+  "url": "https://www.manufactum.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Langlebige Dinge für Haus, Küche, Garten und Kleiderschrank, viele aus Manufakturen",
+  "categories": [
+   "Manufaktur",
+   "Haushalt"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "unbekannt",
+   "source": "",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Kein Partnerprogramm gefunden (Suche 11.11.2026). Verlinkung ohne Provision."
+  }
+ },
+ {
+  "slug": "avocadostore",
+  "name": "Avocadostore",
+  "url": "https://www.avocadostore.de",
+  "country": "DE",
+  "kind": "marktplatz",
+  "sells": "Marktplatz für nachhaltige Mode, Wohnen und Geschenke von geprüften Marken",
+  "categories": [
+   "Nachhaltig",
+   "Mode",
+   "Wohnen"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "19075",
+   "rate": "8 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/19075",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "die-stadtgaertner",
+  "name": "Die Stadtgärtner",
+  "url": "https://www.diestadtgaertner.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Anzuchtsets, Saatgut und Pflanzgeschenke für Balkon und Fensterbank",
+  "categories": [
+   "Nachhaltig",
+   "Garten"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "26319",
+   "rate": "bis 20 % (je nach Modell)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/26319",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "sellpy",
+  "name": "Sellpy",
+  "url": "https://www.sellpy.de",
+  "country": "DE",
+  "kind": "secondhand",
+  "sells": "Second-Hand-Mode und Accessoires, geprüft und fotografiert",
+  "categories": [
+   "Second-Hand",
+   "Mode"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "26107",
+   "rate": "15 % (Neukunden)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/26107",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "momox-fashion",
+  "name": "momox fashion",
+  "url": "https://www.momoxfashion.com/de-de",
+  "country": "DE",
+  "kind": "secondhand",
+  "sells": "Marken-Mode aus zweiter Hand, geprüft",
+  "categories": [
+   "Second-Hand",
+   "Mode"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "11346",
+   "rate": "20 % (Neukunden)",
+   "cookieDays": 60,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/11346",
+   "checkedAt": "2026-11-11",
+   "status": "approved",
+   "approvedAt": "2026-11-30"
+  }
+ },
+ {
+  "slug": "medimops",
+  "name": "medimops",
+  "url": "https://www.medimops.de",
+  "country": "DE",
+  "kind": "secondhand",
+  "sells": "Gebrauchte Bücher, Filme, Musik und Spiele",
+  "categories": [
+   "Second-Hand",
+   "Bücher"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "11364",
+   "rate": "10 % Neukunden, 5 % Bestandskunden",
+   "cookieDays": 60,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/11364",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "rebuy",
+  "name": "rebuy",
+  "url": "https://www.rebuy.de",
+  "country": "DE",
+  "kind": "secondhand",
+  "sells": "Gebrauchte Elektronik, Konsolen, Games und Medien mit Garantie",
+  "categories": [
+   "Refurbished",
+   "Technik"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14000",
+   "rate": "ca. 4 % (Elektronik, Neukunden)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14000",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "back-market",
+  "name": "Back Market",
+  "url": "https://www.backmarket.de",
+  "country": "DE",
+  "kind": "secondhand",
+  "sells": "Marktplatz für generalüberholte Technik",
+  "categories": [
+   "Refurbished",
+   "Technik"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "25209",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/25209",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "refurbed",
+  "name": "refurbed",
+  "url": "https://www.refurbed.de",
+  "country": "AT",
+  "kind": "secondhand",
+  "sells": "Marktplatz für generalüberholte Smartphones, Laptops und Tablets aus Wien",
+  "categories": [
+   "Refurbished",
+   "Technik"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "drittquelle",
+   "source": "https://affi.io/m/refurbed",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Adcell-Programm laut Drittquelle geschlossen. Aktuelles Netzwerk prüfen."
+  }
+ },
+ {
+  "slug": "santaverde",
+  "name": "Santaverde",
+  "url": "https://www.santaverde.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Bio-Naturkosmetik mit Aloe-Vera-Saft aus eigenem Anbau in Andalusien",
+  "categories": [
+   "Naturkosmetik"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "51141",
+   "rate": "bis 15 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/51141",
+   "checkedAt": "2026-11-11",
+   "status": "approved",
+   "approvedAt": "2026-11-30"
+  }
+ },
+ {
+  "slug": "personalnovel",
+  "name": "PersonalNOVEL",
+  "url": "https://www.personalnovel.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Personalisierte Romane, Kinderbücher und Geschenkbücher",
+  "categories": [
+   "Personalisiert",
+   "Bücher"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "13559",
+   "rate": "bis 10 %",
+   "cookieDays": 60,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/13559",
+   "checkedAt": "2026-11-11",
+   "status": "approved",
+   "approvedAt": "2026-12-05"
+  }
+ },
+ {
+  "slug": "yoursurprise",
+  "name": "YourSurprise",
+  "url": "https://www.yoursurprise.de",
+  "country": "NL",
+  "kind": "hersteller",
+  "sells": "Geschenke mit eigenem Foto, Namen oder Text",
+  "categories": [
+   "Personalisiert"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "10 % (Drittquelle)",
+   "cookieDays": null,
+   "sourceType": "drittquelle",
+   "source": "https://affi.io/m/yoursurprise",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Sitz in den Niederlanden, liefert nach DACH. Netzwerk vor der Bewerbung prüfen."
+  }
+ },
+ {
+  "slug": "pets-deli",
+  "name": "Pets Deli",
+  "url": "https://www.petsdeli.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Futter, Snacks und Nahrungsergänzung für Hunde und Katzen aus Berlin",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "22950",
+   "rate": "Content-Partner: 17 % Neukunden, 4 % Bestandskunden",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/22950",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "holzkern",
+  "name": "Holzkern",
+  "url": "https://www.holzkern.com",
+  "country": "AT",
+  "kind": "hersteller",
+  "sells": "Uhren und Schmuck aus Holz und Stein",
+  "categories": [
+   "Uhren",
+   "Schmuck"
+  ],
+  "affiliate": {
+   "network": "adcell",
+   "programId": "",
+   "rate": "10 % (Drittquelle)",
+   "cookieDays": 30,
+   "sourceType": "drittquelle",
+   "source": "https://affi.io/m/holzkern",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "tipp-kick",
+  "name": "TIPP-KICK",
+  "url": "https://www.tipp-kick.de",
+  "country": "DE",
+  "kind": "familienbetrieb",
+  "sells": "Tischfußballspiel mit Kickfigur und eckigem Ball, Sets und Zubehör",
+  "categories": [
+   "Spielzeug",
+   "Spiele"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "116381",
+   "rate": "bis 10 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/116381",
+   "checkedAt": "2026-11-11",
+   "status": "approved",
+   "approvedAt": "2026-12-05"
+  }
+ },
+ {
+  "slug": "teegschwendner",
+  "name": "TeeGschwendner",
+  "url": "https://www.teegschwendner.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Loser Tee, Teegeschenke und Zubehör",
+  "categories": [
+   "Feinkost",
+   "Tee"
+  ],
+  "affiliate": {
+   "network": "adcell",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "drittquelle",
+   "source": "https://www.affilitizer.com/programs/teegschwendner.de",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Programm bei Adcell laut Drittquelle. Satz vor der Bewerbung im Netzwerk prüfen."
+  }
+ },
+ {
+  "slug": "meinfoto",
+  "name": "meinfoto.de",
+  "url": "https://www.meinfoto.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Fotogeschenke: Leinwand, Fotobuch, Kalender, Tasse, Decke, Puzzle",
+  "categories": [
+   "Personalisiert",
+   "Foto"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14764",
+   "rate": "16 % Standard",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14764",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Der Shop wirbt stark mit Statt-Preisen. Wir zeigen nur Preise ohne Rabattangabe."
+  }
+ },
+ {
+  "slug": "tractive",
+  "name": "Tractive",
+  "url": "https://tractive.com/de/",
+  "country": "AT",
+  "kind": "hersteller",
+  "sells": "GPS-Tracker für Hunde und Katzen mit App (Abo nötig)",
+  "categories": [
+   "Haustier",
+   "Technik"
+  ],
+  "affiliate": {
+   "network": "adcell",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://tractive.com/de/pa/affiliate",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Laut Tractive: Adcell für DE/AT/CH. Satz im Netzwerk prüfen. Keine Gutschein- und Cashback-Seiten."
+  }
+ },
+ {
+  "slug": "knuffelwuff",
+  "name": "Knuffelwuff",
+  "url": "https://www.knuffelwuff.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Hundebetten, Hundesofas und Liegeplätze",
+  "categories": [
+   "Haustier"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "114938",
+   "rate": "10 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/114938",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "lucybalu",
+  "name": "LucyBalu",
+  "url": "https://lucybalu.com",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Design-Kratzmöbel, Katzenwände und Zubehör, u. a. Kollektion mit Choupette",
+  "categories": [
+   "Haustier",
+   "Design"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "unbekannt",
+   "source": "",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied",
+   "note": "Partnerprogramm noch nicht gefunden."
+  }
+ },
+ {
+  "slug": "dogs-hundemarke",
+  "name": "Dog’s Hundemarke",
+  "url": "https://dogs-hundemarke.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Gravierte Hundemarken",
+  "categories": [
+   "Haustier",
+   "Personalisiert"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "122624",
+   "rate": "4–6,75 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/122624",
+   "checkedAt": "2026-11-11",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "emmy-pepe",
+  "name": "Emmy & Pepe",
+  "url": "https://www.emmyundpepe.com",
+  "country": "DE",
+  "kind": "manufaktur",
+  "sells": "Handgefertigtes Hundezubehör (Halsbänder, Leinen, Betten)",
+  "categories": [
+   "Haustier"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "118687",
+   "rate": "4–6,75 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/118687",
+   "checkedAt": "2026-11-12",
+   "status": "not-applied",
+   "note": "Laut eigener Seite 100 % Handarbeit in eigener Fertigung (Sinzing bei Regensburg), vegan."
+  }
+ },
+ {
+  "slug": "tierliebhaber",
+  "name": "Tierliebhaber.de",
+  "url": "https://www.tierliebhaber.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Natürliche Leckerli, Kau- und Zahnpflegeartikel, Pflege für Hund und Katze",
+  "categories": [
+   "Haustier"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "86929",
+   "rate": "15 % Neukunden, 7,5 % Bestandskunden",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/86929",
+   "checkedAt": "2026-11-12",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "palopa",
+  "name": "PALOPA",
+  "url": "https://palopa-pets.com",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Nachhaltiges Hundezubehör",
+  "categories": [
+   "Haustier"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "128497",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/128497",
+   "checkedAt": "2026-11-12",
+   "status": "not-applied",
+   "note": "Programm laut Awin im Aufbau. Shop-URL noch prüfen."
+  }
+ },
+ {
+  "slug": "cloud7",
+  "name": "Cloud7",
+  "url": "https://cloud7.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Design-Hundezubehör aus Berlin: Betten, Näpfe, Leinen, Mäntel",
+  "categories": [
+   "Haustier",
+   "Design"
+  ],
+  "affiliate": {
+   "network": "",
+   "programId": "",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "unbekannt",
+   "source": "",
+   "checkedAt": "2026-11-12",
+   "status": "not-applied",
+   "note": "Kein Partnerprogramm gefunden. Direkt anfragen."
+  }
+ },
+ {
+  "slug": "birkholz",
+  "name": "Birkholz",
+  "url": "https://www.birkholz-perfumes.com",
+  "country": "DE",
+  "kind": "manufaktur",
+  "sells": "Handgefertigte Parfums",
+  "categories": [
+   "Duft",
+   "Kosmetik"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "57175",
+   "rate": "10–17 % (laut Awin individuell)",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/57175",
+   "checkedAt": "2026-11-12",
+   "status": "not-applied",
+   "note": "Laut Awin familiengeführte Parfum-Manufaktur, Made in Germany. Produkte noch nicht im Shop geprüft."
+  }
+ },
+ {
+  "slug": "fressnapf",
+  "name": "Fressnapf",
+  "url": "https://www.fressnapf.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Fachmarkt für Heimtierbedarf mit großem Sortiment, auch Bio- und Naturfutter",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "14757",
+   "rate": "8 % Neukunden, 4 % Bestandskunden (ohne Gutschein)",
+   "cookieDays": 60,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/14757",
+   "checkedAt": "2026-11-21",
+   "status": "approved",
+   "approvedAt": "2026-11-30"
+  }
+ },
+ {
+  "slug": "zooplus",
+  "name": "zooplus",
+  "url": "https://www.zooplus.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Online-Händler für Heimtierbedarf mit großem BARF-Sortiment",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "11330",
+   "rate": "3 % erste drei Bestellungen, danach 1 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/11330",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "koelle-zoo",
+  "name": "Kölle Zoo",
+  "url": "https://www.koelle-zoo.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Zoofachhändler mit kuratiertem Premium-Sortiment und BARF-Shops",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "17093",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/17093",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "haustierkost",
+  "name": "Haustierkost",
+  "url": "https://www.haustierkost.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Natürliche Tiernahrung und BARF für Hunde und Katzen, ohne künstliche Zusätze",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "106515",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/106515",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "barfgold",
+  "name": "BARFGOLD",
+  "url": "https://www.barfgold.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "BARF-Spezialist: Frischfleisch, Knochen, Gemüse und Komplettmenüs",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "115050",
+   "rate": "bis 10 %",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/115050",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "nutriment",
+  "name": "Nutriment",
+  "url": "https://www.nutriment.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "BARF und Frischemenüs für Hunde und Katzen",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "124736",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/124736",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "terra-canis",
+  "name": "Terra Canis",
+  "url": "https://www.terracanis.com",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Tierfutter für Hunde und Katzen in Lebensmittelqualität",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "11353",
+   "rate": "bis 11 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/11353",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "hund-unterwegs",
+  "name": "Hund unterwegs",
+  "url": "https://www.hund-unterwegs.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Onlineshop für Hund und Mensch, natürliche Ernährung",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "22115",
+   "rate": "10 %",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/22115",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "hundpur",
+  "name": "Hundpur",
+  "url": "https://www.hundpur.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Natürliche Ergänzungsmittel für Hunde, Made in Germany",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "26937",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/26937",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "alphazoo",
+  "name": "ALPHAZOO",
+  "url": "https://www.alphazoo.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Natürliche Pflege- und Ergänzungsprodukte für Hunde und Katzen aus Dortmund",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "22411",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/22411",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "alsa-hundewelt",
+  "name": "alsa-hundewelt",
+  "url": "https://www.alsa-hundewelt.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Premium-Onlineshop für Hunde, artgerechte und natürliche Ernährung seit 1997",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "13683",
+   "rate": "ungeprüft",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/13683",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "bosch-tiernahrung",
+  "name": "bosch Tiernahrung",
+  "url": "https://www.bosch-tiernahrung.de",
+  "country": "DE",
+  "kind": "familienbetrieb",
+  "sells": "Trockenfutter und Snacks für Hund und Katze, familiengeführt seit über 65 Jahren",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "84955",
+   "rate": "ungeprüft",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/84955",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "lucky-pets",
+  "name": "Lucky Pets",
+  "url": "https://www.luckypets.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Ergänzungsfuttermittel für Hunde aus Deutschland, etwa BARF-Mineralpulver, Magenpulver, Gelenktabletten und Zahnpflege-Pulver",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "129697",
+   "rate": "20 % Neukunden, 7 % Bestandskunden",
+   "cookieDays": 30,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/129697",
+   "checkedAt": "2026-11-21",
+   "status": "not-applied"
+  }
+ },
+ {
+  "slug": "herb-world",
+  "name": "Herb World",
+  "url": "https://herbworld.com",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Uhren, Sonnenbrillen, Taschen, Armbänder, Eau de Parfum und Accessoires",
+  "categories": [
+   "Uhren",
+   "Accessoires"
+  ],
+  "affiliate": {
+   "network": "uppromote",
+   "programId": "",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://herbworld.com/?sca_ref=12262920.5y6wNtKB97&sca_source=weihnachtsmann",
+   "checkedAt": "2026-11-29",
+   "status": "approved",
+   "approvedAt": "2026-11-29",
+   "deeplink": "https://herbworld.com/?sca_ref=12262920.5y6wNtKB97&sca_source=weihnachtsmann",
+   "note": "Direkter Ref-Link, kein Awin. Produkt-URLs bekommen denselben sca_ref."
+  }
+ },
+ {
+  "slug": "bellerei",
+  "name": "bellerei",
+  "url": "https://www.bellerei-shop.com",
+  "country": "AT",
+  "kind": "familienbetrieb",
+  "sells": "Gepolsterte Hundegeschirre, Leinen und Halsbänder, Versand aus Michelndorf in Niederösterreich",
+  "categories": [
+   "Haustiere"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "56633",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/56633",
+   "checkedAt": "2026-11-29",
+   "status": "approved",
+   "approvedAt": "2026-11-29",
+   "note": "Zusage an Daniel. Publisher-ID 3156872 steht in site.json. bellerei.de antwortet von hier nicht, der Shop ist bellerei-shop.com."
+  }
+ },
+ {
+  "slug": "allerfeinst",
+  "name": "allerFeinst",
+  "url": "https://www.allerfeinst-shop.de",
+  "country": "DE",
+  "kind": "hersteller",
+  "sells": "Gewürzmischungen, abgefüllt in Kierspe",
+  "categories": [
+   "Feinkost"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "68710",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/68710",
+   "checkedAt": "2026-12-05",
+   "status": "approved",
+   "approvedAt": "2026-12-05",
+   "note": "Shop-Domain allerfeinst-shop.de. allerfeinst.com verlinkt dorthin."
+  }
+ },
+ {
+  "slug": "rockbros",
+  "name": "ROCKBROS",
+  "url": "https://rockbrosbike.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Fahrradzubehör, vertrieben von der Rockbros Sport GmbH in Heidelberg",
+  "categories": [
+   "Sport"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "122456",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/122456",
+   "checkedAt": "2026-12-05",
+   "status": "approved",
+   "approvedAt": "2026-12-05"
+  }
+ },
+ {
+  "slug": "lunzo",
+  "name": "Lunzo",
+  "url": "https://www.lunzo.de",
+  "country": "CZ",
+  "kind": "marktplatz",
+  "sells": "Online-Marktplatz mit Lieferung nach Deutschland",
+  "categories": [
+   "Marktplatz"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "69786",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/69786",
+   "checkedAt": "2026-12-05",
+   "status": "approved",
+   "approvedAt": "2026-12-05",
+   "note": "Lunzo DE. Lunzo AT (MID 114104) nicht extra angelegt."
+  }
+ },
+ {
+  "slug": "pfotenklee",
+  "name": "Pfotenklee",
+  "url": "https://pfotenklee.de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Geschenkgutscheine für Tiererlebnisse, als PDF",
+  "categories": [
+   "Haustiere",
+   "Gutscheine"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "131171",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/131171",
+   "checkedAt": "2026-12-05",
+   "status": "approved",
+   "approvedAt": "2026-12-05"
+  }
+ },
+ {
+  "slug": "simbye",
+  "name": "Simbye",
+  "url": "https://simbye.com/de",
+  "country": "DE",
+  "kind": "fachhaendler",
+  "sells": "Reise-eSIMs, auf der deutschen Seite in Euro",
+  "categories": [
+   "Reisen"
+  ],
+  "affiliate": {
+   "network": "awin",
+   "programId": "107814",
+   "rate": "",
+   "cookieDays": null,
+   "sourceType": "offiziell",
+   "source": "https://ui.awin.com/merchant-profile/107814",
+   "checkedAt": "2026-12-05",
+   "status": "approved",
+   "approvedAt": "2026-12-05"
+  }
+ }
+]

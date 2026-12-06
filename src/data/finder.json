@@ -1,0 +1,35 @@
+{
+  "_readme": "Schlüssel für den Geschenk-Finder. Jedes Produkt in products.json braucht mindestens einen Wert aus recipients (Pflicht, wird von scripts/validate.mjs geprüft) und sollte interests haben.",
+  "recipients": [
+    { "key": "mama", "label": "Mama" },
+    { "key": "papa", "label": "Papa" },
+    { "key": "partnerin", "label": "Partnerin" },
+    { "key": "partner", "label": "Partner" },
+    { "key": "kinder", "label": "Kinder (3–10)" },
+    { "key": "baby", "label": "Babys & Kleinkinder" },
+    { "key": "teenager", "label": "Teenager" },
+    { "key": "grosseltern", "label": "Oma & Opa" },
+    { "key": "freunde", "label": "Freundinnen & Freunde" },
+    { "key": "kollegen", "label": "Kollegen & Wichteln" },
+    { "key": "haustier", "label": "Hund & Katze" }
+  ],
+  "budgets": [
+    { "key": "25", "label": "bis 25 €", "max": 25 },
+    { "key": "50", "label": "bis 50 €", "max": 50 },
+    { "key": "100", "label": "bis 100 €", "max": 100 },
+    { "key": "100plus", "label": "über 100 €", "min": 100 }
+  ],
+  "interests": [
+    { "key": "genuss", "label": "Genuss & Feinkost" },
+    { "key": "kochen", "label": "Kochen & Backen" },
+    { "key": "erlebnis", "label": "Erlebnisse" },
+    { "key": "spielen", "label": "Spielen" },
+    { "key": "wellness", "label": "Pflege & Wellness" },
+    { "key": "nachhaltig", "label": "Nachhaltig" },
+    { "key": "secondhand", "label": "Second-Hand & Refurbished" },
+    { "key": "personalisiert", "label": "Personalisiert" },
+    { "key": "manufaktur", "label": "Manufaktur & Handwerk" },
+    { "key": "technik", "label": "Technik" },
+    { "key": "sofort", "label": "Sofort verschenkbar (Gutschein)" }
+  ]
+}
